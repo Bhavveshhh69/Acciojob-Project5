@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup Form</title>
+  <style>
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+
+<body>
+  <h2>Signup Form</h2>
+
+  <form id="form">
+    <label>Email</label><br />
+    <input id="email" type="text" placeholder="Example@email.com" />
+    <p id="emailMsg"></p>
+
+    <label>Password</label><br />
+    <input id="password" type="password" placeholder="Your password" />
+    <p id="passMsg"></p>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    const emailMsg = document.getElementById("emailMsg");
+    const passMsg = document.getElementById("passMsg");
+
+    email.addEventListener("input", () => {
+      if (email.value.length <= 3 || !email.value.includes("@") || !email.value.includes(".")) {
+        emailMsg.textContent = "Make sure email is more than 3 characters and has @ and .";
+        emailMsg.className = "error";
+      } else {
+        emailMsg.textContent = "All good to go!";
+        emailMsg.className = "success";
+      }
+    });
+
+    password.addEventListener("input", () => {
+      if (password.value.length <= 8) {
+        passMsg.textContent = "Make sure password is more than 8 characters.";
+        passMsg.className = "error";
+      } else {
+        passMsg.textContent = "All good to go!";
+        passMsg.className = "success";
+      }
+    });
+
+    document.getElementById("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const status = confirm("Are you sure you want to sign up?");
+
+      if (status) {
+        alert("Successful signup!");
+      } else {
+        email.value = "";
+        password.value = "";
+        emailMsg.textContent = "";
+        passMsg.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>
